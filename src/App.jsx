@@ -20,53 +20,39 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import LoadingScreen from "./components/LoadingScreen";
 
+const theme = createTheme({
+  palette: {
+    mode: "light",
+    primary: {
+      main: "#0071E3",
+    },
+    background: {
+      default: "#FFFFFF",
+      paper: "#FFFFFF",
+    },
+    text: {
+      primary: "#1D1D1F",
+      secondary: "#6E6E73",
+    },
+  },
+  typography: {
+    fontFamily: [
+      "-apple-system",
+      "BlinkMacSystemFont",
+      "Segoe UI",
+      "Roboto",
+      "Helvetica Neue",
+      "Arial",
+      "sans-serif",
+    ].join(","),
+  },
+  shape: {
+    borderRadius: 12,
+  },
+});
+
 function App() {
   const [isLoading, setIsLoading] = useState(true);
-
-  const [mode, setMode] = useState(() => {
-    return localStorage.getItem("portfolio-theme") || "light";
-  });
-
-  const isDark = mode === "dark";
-
-  const toggleTheme = () => {
-    setMode((prevMode) => {
-      const newMode = prevMode === "light" ? "dark" : "light";
-      localStorage.setItem("portfolio-theme", newMode);
-      return newMode;
-    });
-  };
-
-  const theme = createTheme({
-    palette: {
-      mode,
-      primary: {
-        main: "#0071E3",
-      },
-      background: {
-        default: isDark ? "#151518" : "#FFFFFF",
-        paper: isDark ? "#202024" : "#FFFFFF",
-      },
-      text: {
-        primary: isDark ? "#F5F5F7" : "#1D1D1F",
-        secondary: isDark ? "#A1A1AA" : "#6E6E73",
-      },
-    },
-    typography: {
-      fontFamily: [
-        "-apple-system",
-        "BlinkMacSystemFont",
-        "Segoe UI",
-        "Roboto",
-        "Helvetica Neue",
-        "Arial",
-        "sans-serif",
-      ].join(","),
-    },
-    shape: {
-      borderRadius: 12,
-    },
-  });
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -89,13 +75,9 @@ function App() {
             minHeight: "100vh",
             bgcolor: "background.default",
             color: "text.primary",
-            transition: "background-color 0.35s ease, color 0.35s ease",
           }}
         >
-          <Navbar
-            mode={mode}
-            toggleTheme={toggleTheme}
-          />
+          <Navbar />
 
           <Hero />
           <About />

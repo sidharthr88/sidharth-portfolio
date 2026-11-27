@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import {
   AppBar,
@@ -10,19 +11,14 @@ import {
   MenuItem,
   useMediaQuery,
   useTheme,
-  Tooltip,
 } from "@mui/material";
 
 import MenuIcon from "@mui/icons-material/Menu";
-import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
-import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 
-function Navbar({ mode, toggleTheme }) {
+function Navbar() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [anchorEl, setAnchorEl] = useState(null);
-
-  const isDark = mode === "dark";
 
   const closeMenu = () => setAnchorEl(null);
 
@@ -34,47 +30,16 @@ function Navbar({ mode, toggleTheme }) {
     { label: "Education", href: "#education" },
   ];
 
-  const themeButton = (
-    <Tooltip title={isDark ? "Switch to light mode" : "Switch to dark mode"}>
-      <IconButton
-        onClick={toggleTheme}
-        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        sx={{
-          ml: 1,
-          color: "text.primary",
-          border: "1px solid",
-          borderColor: "divider",
-          width: 34,
-          height: 34,
-          transition: "all 0.25s ease",
-          "&:hover": {
-            backgroundColor: "action.hover",
-            transform: "rotate(15deg)",
-          },
-        }}
-      >
-        {isDark ? (
-          <LightModeOutlinedIcon sx={{ fontSize: 19 }} />
-        ) : (
-          <DarkModeOutlinedIcon sx={{ fontSize: 19 }} />
-        )}
-      </IconButton>
-    </Tooltip>
-  );
-
   return (
     <AppBar
       position="sticky"
       elevation={0}
       sx={{
-        backgroundColor: isDark
-          ? "rgba(21,21,24,0.88)"
-          : "rgba(255,255,255,0.88)",
+        backgroundColor: "rgba(255,255,255,0.88)",
         backdropFilter: "saturate(180%) blur(20px)",
         color: "text.primary",
         borderBottom: "1px solid",
         borderColor: "divider",
-        transition: "background-color 0.35s ease, border-color 0.35s ease",
       }}
     >
       <Toolbar
@@ -103,8 +68,6 @@ function Navbar({ mode, toggleTheme }) {
 
         {isMobile ? (
           <>
-            {themeButton}
-
             <IconButton
               onClick={(e) => setAnchorEl(e.currentTarget)}
               aria-label="Open navigation menu"
@@ -186,8 +149,6 @@ function Navbar({ mode, toggleTheme }) {
             >
               Contact ↗
             </Button>
-
-            {themeButton}
           </Box>
         )}
       </Toolbar>
